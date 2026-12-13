@@ -44,3 +44,13 @@ Run migration on a fresh project then test each RLS policy using real authentica
 - PostgreSQL migration parsing (`pglast`): 43 statements parsed (not executed).
 - `git diff --check`: passed.
 - Android build, JUnit execution, Android lint, emulator and live Supabase/FCM tests: not run; JDK and Android SDK are not installed in this environment.
+
+## Subsequent GitHub Actions verification
+
+Source commit `9908f1b` passed `testDebugUnitTest lintDebug assembleDebug` on Ubuntu 24.04 / JDK 17 / preinstalled Android SDK 35.
+
+- Verified run: https://github.com/LeonHartDev/Exclypt/actions/runs/49045413464
+- Debug APK artifact: `synora-debug` (contains `app-debug.apk`; unconfigured Supabase/Firebase).
+- Test/lint reports and Gradle log are uploaded as a separate artifact.
+- Fixed fatal lint findings by using named orientation constants and explicit XML navigation orientation; no lint baseline or error suppression was added.
+- Device/emulator, OAuth, database migration/RLS, FCM, and licensed-market-data integration tests remain unperformed. Passing CI does not verify those integrations.

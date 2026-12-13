@@ -5,7 +5,11 @@ from zipfile import ZipFile
 
 root = Path(__file__).resolve().parent.parent
 for path in (root / 'app/src/main').rglob('*.xml'):
-    ET.parse(path)
+    document = ET.parse(path)
+    android = '{http://schemas.android.com/apk/res/android}'
+    for element in document.iter('LinearLayout'):
+        if element.get(android + 'id'):
+            assert element.get(android + 'orientation') in ('horizontal', 'vertical'), f'{path}: dynamic layout requires explicit orientation'
 with ZipFile(root / 'gradle/wrapper/gradle-wrapper.jar') as wrapper:
     assert 'org/gradle/wrapper/GradleWrapperMain.class' in wrapper.namelist()
 for name in ['gradlew', 'gradlew.bat', 'app/build.gradle', 'supabase/migrations/202612120001_synora.sql']:
