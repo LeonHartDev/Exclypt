@@ -1,0 +1,12 @@
+*.iml
+.gradle/
+.idea/
+local.properties
+synora.properties
+**/build/
+app/google-services.json
+*.jks
+*.keystore
+
+.venv/
+__pycache__/
