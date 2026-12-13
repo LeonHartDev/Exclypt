@@ -1,9 +1,9 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/root" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent" android:background="#0C111B" android:padding="20dp">
-    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:paddingBottom="20dp">
+    <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:paddingBottom="20dp">
         <ImageView android:layout_width="36dp" android:layout_height="36dp" android:src="@drawable/ic_synora" android:contentDescription="SYNORA"/>
         <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="S Y N O R A" android:textColor="#F0F4FC" android:textStyle="bold" android:textSize="20sp" android:paddingStart="10dp"/>
         <TextView android:id="@+id/account" android:layout_width="wrap_content" android:layout_height="48dp" android:gravity="center" android:text="Account" android:textColor="#65E4C0"/>
     </LinearLayout>
     <ScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:fillViewport="true"><LinearLayout android:id="@+id/content" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content"/></ScrollView>
-    <LinearLayout android:id="@+id/navigation" android:layout_width="match_parent" android:layout_height="64dp" android:gravity="center"/>
+    <LinearLayout android:id="@+id/navigation" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="64dp" android:gravity="center"/>
 </LinearLayout>
