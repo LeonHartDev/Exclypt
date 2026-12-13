@@ -1,18 +1,51 @@
 name: Android
-on: [push, pull_request]
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: '17'
-      - uses: android-actions/setup-android@v3
+      # The hosted Ubuntu image already includes API 35 and build-tools 35.0.0.
+      # Do not bootstrap another SDK with setup-android: it failed before Gradle ran.
+      - name: Verify preinstalled Android SDK
+        shell: bash
+        run: |
+          set -euo pipefail
+          : "${ANDROID_HOME:?GitHub-hosted Android SDK is required}"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          test -x "$ANDROID_HOME/build-tools/35.0.0/aapt2"
+          java -version
+          "$ANDROID_HOME/build-tools/35.0.0/aapt2" version
       - uses: gradle/actions/setup-gradle@v4
-      - run: ./gradlew testDebugUnitTest lintDebug assembleDebug
-      - uses: actions/upload-artifact@v4
+      - name: Check project structure
+        run: python3 scripts/check_project.py
+      - name: Test, lint and build debug APK
+        run: ./gradlew --no-daemon --stacktrace testDebugUnitTest lintDebug assembleDebug
+      - name: Upload test and lint reports
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-reports-${{ github.run_id }}-${{ github.run_attempt }}
+          if-no-files-found: ignore
+          path: |
+            app/build/reports/
+            app/build/test-results/
+            build/reports/
+      - name: Upload debug APK
+        uses: actions/upload-artifact@v4
         with:
           name: synora-debug
+          if-no-files-found: error
           path: app/build/outputs/apk/debug/*.apk
