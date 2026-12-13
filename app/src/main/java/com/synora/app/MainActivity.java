@@ -86,7 +86,7 @@ public class MainActivity extends AppCompatActivity {
     private void chats() {
         EditText search = input("Search conversations");
         button("+ New conversation", () -> newConversation(false));
-        LinearLayout list = new LinearLayout(this); list.setOrientation(1); content.addView(list);
+        LinearLayout list = new LinearLayout(this); list.setOrientation(LinearLayout.VERTICAL); content.addView(list);
         int ticket = generation;
         api.request("/rest/v1/conversations?select=*&order=created_at.desc", "GET", null, (data, err) -> {
             if (ticket != generation) return; if (err != null) { error(err); note("Could not load conversations. Check your connection."); button("Try again", () -> show("Chats")); return; }
@@ -122,7 +122,7 @@ public class MainActivity extends AppCompatActivity {
         connection = label("Connecting to Realtime…", 12, MINT); content.addView(connection);
         button("← All conversations", () -> show("Chats"));
         button("Refresh / reconnect", () -> openConversation(id, name));
-        messages = new LinearLayout(this); messages.setOrientation(1); content.addView(messages);
+        messages = new LinearLayout(this); messages.setOrientation(LinearLayout.VERTICAL); content.addView(messages);
         EditText compose = input("Write a message…"); compose.setSingleLine(false); compose.setMaxLines(5);
         Button send = new com.google.android.material.button.MaterialButton(this); send.setText("Send message"); content.addView(send);
         send.setOnClickListener(v -> {
@@ -190,7 +190,7 @@ public class MainActivity extends AppCompatActivity {
         for(int i=0;i<available.length;i++) if(available[i].equals(symbol)) symbols.setSelection(i);
         symbols.setOnItemSelectedListener(new android.widget.AdapterView.OnItemSelectedListener() { public void onNothingSelected(android.widget.AdapterView<?> a) {} public void onItemSelected(android.widget.AdapterView<?> a,View v,int p,long i) { symbol=available[p]; } });
         LinearLayout times = new LinearLayout(this); content.addView(times);
-        for(String time : new String[]{"5m","15m","1h","4h","1d"}) { TextView t=label(time,14,time.equals(timeframe)?MINT:MUTED); t.setGravity(17); times.addView(t,new LinearLayout.LayoutParams(0,dp(48),1)); t.setOnClickListener(v->{timeframe=time; for(int i=0;i<times.getChildCount();i++) ((TextView)times.getChildAt(i)).setTextColor(times.getChildAt(i)==t?MINT:MUTED);}); }
+        for(String time : new String[]{"5m","15m","1h","4h","1d"}) { TextView t=label(time,14,time.equals(timeframe)?MINT:MUTED); t.setGravity(android.view.Gravity.CENTER); times.addView(t,new LinearLayout.LayoutParams(0,dp(48),1)); t.setOnClickListener(v->{timeframe=time; for(int i=0;i<times.getChildCount();i++) ((TextView)times.getChildAt(i)).setTextColor(times.getChildAt(i)==t?MINT:MUTED);}); }
         web = new WebView(this); content.addView(web,new LinearLayout.LayoutParams(-1,dp(430)));
         WebViewAssetLoader loader = new WebViewAssetLoader.Builder().addPathHandler("/assets/",new WebViewAssetLoader.AssetsPathHandler(this)).build();
         web.setWebViewClient(new WebViewClientCompat() {

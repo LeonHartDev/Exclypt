@@ -1,5 +1,6 @@
 """Expose actionable Gradle errors in Checks when full log downloads are unavailable."""
 import sys
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 
@@ -20,5 +21,15 @@ def annotations(text):
 
 
 if __name__ == '__main__':
+    report = Path('app/build/reports/lint-results-debug.xml')
+    if report.exists():
+        for issue in ET.parse(report).getroot().findall('issue'):
+            if issue.get('severity') not in ('Error', 'Fatal'):
+                continue
+            location = issue.find('location')
+            where = '' if location is None else f"{location.get('file')}:{location.get('line', '1')}: "
+            message = f"{where}{issue.get('id')}: {issue.get('message')}"
+            for annotation in annotations(message):
+                print(annotation)
     for annotation in annotations(Path(sys.argv[1]).read_text(errors='replace')):
         print(annotation)
