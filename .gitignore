@@ -10,3 +10,5 @@ app/google-services.json
 
 .venv/
 __pycache__/
+
+gradle-build.log

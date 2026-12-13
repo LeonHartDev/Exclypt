@@ -32,7 +32,16 @@ jobs:
       - name: Check project structure
         run: python3 scripts/check_project.py
       - name: Test, lint and build debug APK
-        run: ./gradlew --no-daemon --stacktrace testDebugUnitTest lintDebug assembleDebug
+        shell: bash
+        run: |
+          set -uo pipefail
+          set +e
+          ./gradlew --no-daemon --stacktrace testDebugUnitTest lintDebug assembleDebug 2>&1 | tee gradle-build.log
+          result=${PIPESTATUS[0]}
+          if [ "$result" -ne 0 ]; then
+            python3 scripts/annotate_build_failure.py gradle-build.log
+          fi
+          exit "$result"
       - name: Upload test and lint reports
         if: ${{ always() }}
         uses: actions/upload-artifact@v4
@@ -43,6 +52,7 @@ jobs:
             app/build/reports/
             app/build/test-results/
             build/reports/
+            gradle-build.log
       - name: Upload debug APK
         uses: actions/upload-artifact@v4
         with:
