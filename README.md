@@ -4,7 +4,7 @@ A native **Java + XML** Android MVP for a trader messaging ecosystem. Dark navy 
 
 ## Current scope — v0.1
 
-Implemented in source, **not yet device/build verified**:
+Implemented in source; **debug build, unit tests, and lint verified in GitHub Actions; not yet device-tested**:
 
 - Gradle Android app, min Android 8 / API 26, target API 35, Java 17.
 - Google OAuth via Supabase in a Custom Tab, PKCE code exchange, Android Keystore AES-GCM session persistence and refresh-token rotation support.
@@ -36,7 +36,7 @@ Media/Storage uploads, video/documents/voice recording, replies/forwarding/react
 
 Without properties the APK can still build and the chart workspace can be explored, but login is explicitly disabled. The included GitHub Actions workflow builds that unconfigured debug variant on push/PR and uploads an APK artifact. A configured production build requires your own signing and CI configuration; no release keystore is included.
 
-The repository was initialized in an environment without Java or Android SDK; the Android build and emulator tests have **not** been run here. See `docs/TESTING.md` for checks and device acceptance steps.
+The coding environment has no Java or Android SDK. The debug build, JUnit tests, and Android lint subsequently **passed in GitHub Actions** for source commit `9908f1b`: [verified run](https://github.com/LeonHartDev/Exclypt/actions/runs/49045413464). Download the `synora-debug` artifact from that run to obtain `app-debug.apk` (GitHub login may be required; artifact retention applies). The APK is an unconfigured debug build, not a signed production release. Emulator/device and live-service tests remain unperformed. See `docs/TESTING.md` for acceptance steps.
 
 ## Supabase setup (dedicated project)
 
