@@ -1,0 +1,8 @@
+<resources>
+    <style name="Theme.Synora" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="colorPrimary">#65E4C0</item><item name="colorPrimaryVariant">#123B36</item><item name="colorOnPrimary">#081B18</item>
+        <item name="colorSecondary">#65E4C0</item><item name="android:fontFamily">sans</item>
+        <item name="android:windowLightStatusBar">false</item><item name="android:statusBarColor">#0C111B</item><item name="android:navigationBarColor">#0C111B</item>
+        <item name="android:windowBackground">#0C111B</item><item name="android:colorAccent">#65E4C0</item>
+    </style>
+</resources>

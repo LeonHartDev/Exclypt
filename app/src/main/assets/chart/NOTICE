@@ -1,0 +1,9 @@
+TradingView Lightweight Charts™ v4.2.3
+Copyright (c) 2024 TradingView, Inc.
+https://www.tradingview.com/
+https://github.com/tradingview/lightweight-charts
+
+Vendored from the lightweight-charts npm package, version 4.2.3.
+Unmodified dist/lightweight-charts.standalone.production.js.
+Licensed under Apache License 2.0; see LICENSE in this directory.
+The application renders TradingView attribution and a link below the chart.
